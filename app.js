@@ -59,7 +59,7 @@ function getFirstDayOfMonth(year, month) {
 // Create particles effect
 function createParticles(x, y) {
     const container = document.getElementById('particles');
-    const colors = ['#EDD282', '#D6A81F', '#8D98A7', '#253841', '#fff'];
+    const colors = ['#ff6b35', '#ff8c42', '#ffa726', '#ffcc02', '#fff'];
     
     for (let i = 0; i < 12; i++) {
         const particle = document.createElement('div');

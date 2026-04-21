@@ -12,10 +12,11 @@
     --text-primary: #e8e8f0;
     --text-secondary: #6a6a80;
     --text-muted: #4a4a5a;
-    --accent-1: #EDD282;
-    --accent-2: #253841;
-    --accent-3: #8D98A7;
-    --accent-4: #D6A81F;
+    --accent-1: #ff6b35;
+    --accent-2: #ff8c42;
+    --accent-3: #ffa726;
+    --accent-4: #ffcc02;
+    --accent-glow: rgba(255, 107, 53, 0.5);
     --today-ring: #e63946;
     --cell-hover: #35354a;
     --border-color: rgba(255, 255, 255, 0.06);
@@ -140,7 +141,7 @@ header h1 {
 .month-name {
     font-size: 1.05rem;
     font-weight: 700;
-    color: #FFC300;
+    color: var(--accent-1);
     margin-bottom: 4px;
     flex-shrink: 0;
 }
@@ -207,13 +208,14 @@ header h1 {
 }
 
 .day.tracked {
-    background: linear-gradient(135deg, var(--accent-1), var(--accent-4));
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
     color: var(--bg-primary);
     font-weight: 600;
+    box-shadow: 0 2px 8px var(--accent-glow);
 }
 
 .day.tracked:hover {
-    background: linear-gradient(135deg, var(--accent-4), var(--accent-1));
+    background: linear-gradient(135deg, var(--accent-2), var(--accent-4));
     transform: scale(1.2);
 }
 
@@ -222,9 +224,9 @@ header h1 {
 }
 
 @keyframes burst {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.4); }
-    100% { transform: scale(1); }
+    0% { transform: scale(1); box-shadow: 0 0 0 0 var(--accent-4); }
+    50% { transform: scale(1.4); box-shadow: 0 0 20px 6px var(--accent-glow); }
+    100% { transform: scale(1); box-shadow: 0 2px 8px var(--accent-glow); }
 }
 
 /* Notes Sidebar */
@@ -255,8 +257,8 @@ header h1 {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: var(--accent-4);
-    color: var(--bg-primary);
+    background: var(--accent-1);
+    color: white;
     border: none;
     font-size: 1.2rem;
     cursor: pointer;
@@ -267,7 +269,7 @@ header h1 {
 }
 
 .add-note-btn:hover {
-    background: var(--accent-1);
+    background: var(--accent-2);
     transform: scale(1.05);
 }
 
@@ -288,12 +290,12 @@ header h1 {
 }
 
 .note-item:hover {
-    border-color: rgba(214, 168, 31, 0.3);
+    border-color: rgba(255, 107, 53, 0.3);
 }
 
 .note-date {
     font-size: 0.65rem;
-    color: var(--accent-4);
+    color: var(--accent-2);
     margin-bottom: 6px;
     font-weight: 500;
 }
